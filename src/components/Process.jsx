@@ -1,8 +1,8 @@
 const steps = [
-  { title: "A free 20-minute call", text: "You show us the task. We tell you honestly whether software is the right answer." },
-  { title: "A written plan", text: "What we will build, the price and the date, in plain words." },
-  { title: "A small first version", text: "You test it with your own team before we build the rest." },
-  { title: "Help after launch", text: "We fix what comes up and adjust it as your work changes." },
+  { title: "Consultation", text: "A free 20-minute call to understand your requirements and advise on the right approach." },
+  { title: "Proposal", text: "A written plan with the scope, price and delivery date for your approval." },
+  { title: "Development", text: "We deliver a first version for your team to test, then complete the full solution." },
+  { title: "Launch and support", text: "We resolve issues after launch and adapt the software as your needs change." },
 ];
 
 export default function Process() {
@@ -10,9 +10,9 @@ export default function Process() {
     <section id="process" className="bg-mist">
       <div className="wrap py-20 lg:py-28">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <h2 className="section-title">Start small, see it work, then grow</h2>
+          <h2 className="section-title">A clear process from consultation to support</h2>
           <p className="max-w-xl text-lg leading-relaxed text-slate">
-            Small jobs start from about US$500. Larger systems are planned and priced in stages, so you decide after each one.
+            We work on projects of every size, starting from approximately US$500. Larger systems are planned and priced in stages, with your approval at each stage.
           </p>
         </div>
         <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">

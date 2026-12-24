@@ -39,7 +39,7 @@ export const MobileArt = () => (
       <Tick /> Confirmed
     </p>
     <div className="mt-3 grid grid-cols-2 gap-2 text-center text-[13px] font-semibold">
-      <span className="border border-line py-1.5">Move</span>
+      <span className="border border-line py-1.5">Reschedule</span>
       <span className="border border-line py-1.5">Cancel</span>
     </div>
   </div>
@@ -49,7 +49,7 @@ export const CrmArt = () => (
   <div className="grid grid-cols-3 gap-2">
     {[
       ["New", 3],
-      ["Talking", 2],
+      ["In progress", 2],
       ["Won", 1],
     ].map(([name, n], c) => (
       <div key={name} className="bg-mist p-2">
@@ -111,7 +111,7 @@ export const AgentArt = () => (
 export const ChatArt = () => (
   <div className="flex flex-col gap-2 text-[15px] leading-snug">
     <p className="max-w-[85%] self-end bg-gold px-3.5 py-2.5 text-navy-deep">Are you open on Friday?</p>
-    <p className="max-w-[88%] self-start bg-white px-3.5 py-2.5 text-navy">Yes, from 2 pm to 9 pm. Shall I book a time for you?</p>
+    <p className="max-w-[88%] self-start bg-white px-3.5 py-2.5 text-navy">Yes, from 2 pm to 9 pm. Would you like to book a time?</p>
   </div>
 );
 
@@ -145,6 +145,6 @@ export const IntegrationArt = () => (
       <Bar w="80%" tone="bg-white/25" />
       <Bar w="88%" tone="bg-white/25" />
     </div>
-    <p className="mt-3.5 border-l-[3px] border-gold pl-3 leading-snug">In short: move the delivery to Monday.</p>
+    <p className="mt-3.5 border-l-[3px] border-gold pl-3 leading-snug">Summary: delivery moved to Monday.</p>
   </div>
 );

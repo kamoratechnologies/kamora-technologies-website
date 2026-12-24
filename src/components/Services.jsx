@@ -12,19 +12,19 @@ import {
 } from "./Vignettes";
 
 const software = [
-  { id: "web", name: "Web development", text: "Fast websites and web platforms that explain what you do and bring the enquiry to you.", Art: WebArt, wide: true },
-  { id: "mobile", name: "Mobile apps", text: "iPhone and Android apps for your customers or your staff.", Art: MobileArt },
-  { id: "crm", name: "CRM solutions", text: "Every customer, call and reminder in one place.", Art: CrmArt },
-  { id: "erp", name: "ERP systems", text: "Orders, stock, invoices and staff in one connected system.", Art: ErpArt },
-  { id: "custom", name: "Custom applications", text: "Tools made for the way your company already works.", Art: CustomArt },
+  { id: "web", name: "Web development", text: "Corporate websites and web platforms that present your business clearly and turn visitors into enquiries.", Art: WebArt, wide: true },
+  { id: "mobile", name: "Mobile apps", text: "iOS and Android applications for your customers and your staff.", Art: MobileArt },
+  { id: "crm", name: "CRM solutions", text: "One system for customer records, communication and follow-up.", Art: CrmArt },
+  { id: "erp", name: "ERP systems", text: "Orders, inventory, invoicing and staff management in one connected system.", Art: ErpArt },
+  { id: "custom", name: "Custom applications", text: "Software designed around your company's own processes.", Art: CustomArt },
 ];
 
 const ai = [
-  { id: "chatbots", name: "AI chatbots", text: "Answer customers day and night on your website or WhatsApp.", Art: ChatArt },
-  { id: "agents", name: "Agentic AI", text: "Agents that carry a task through several steps and ask you before anything important.", Art: AgentArt, wide: true },
-  { id: "automation", name: "AI automation", text: "Move information between your tools without anyone copying it.", Art: FlowArt },
-  { id: "rag", name: "RAG solutions", text: "Answers from your own documents, with the page they came from.", Art: RagArt },
-  { id: "integration", name: "AI integration", text: "Add AI to the software you already use.", Art: IntegrationArt },
+  { id: "chatbots", name: "AI chatbots", text: "Customer support at any hour on your website or WhatsApp.", Art: ChatArt },
+  { id: "agents", name: "Agentic AI", text: "AI agents that complete tasks across several steps and request approval before important actions.", Art: AgentArt, wide: true },
+  { id: "automation", name: "AI automation", text: "Automatic transfer of information between your business systems.", Art: FlowArt },
+  { id: "rag", name: "RAG solutions", text: "Reliable access to your own documents, with the source shown for each answer.", Art: RagArt },
+  { id: "integration", name: "AI integration", text: "AI features added to the software you already use.", Art: IntegrationArt },
 ];
 
 function Card({ item, dark }) {
@@ -52,7 +52,7 @@ export default function Services() {
     <>
       <section id="services" className="bg-mist">
         <div className="wrap py-20 lg:py-28">
-          <h2 className="section-title max-w-3xl">Software your team will actually use</h2>
+          <h2 className="section-title max-w-3xl">Software development services</h2>
           <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
             {software.map((s) => (
               <Card key={s.id} item={s} />
@@ -62,15 +62,15 @@ export default function Services() {
       </section>
       <section id="ai" className="bg-navy-deep text-white">
         <div className="wrap py-20 lg:py-28">
-          <h2 className="section-title max-w-3xl">AI that takes work off the desk</h2>
+          <h2 className="section-title max-w-3xl">AI and automation solutions</h2>
           <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
             {ai.map((s) => (
               <Card key={s.id} item={s} dark />
             ))}
           </div>
           <p className="mt-8 max-w-2xl leading-relaxed text-[#c9d5e3]">
-            Any AI can make mistakes. We agree with you what it may answer, what it must not, and when it passes the customer to a
-            person.
+            Every AI solution is set up with clear limits. Together we define what it may answer, what it must not, and when a
+            member of your team takes over.
           </p>
         </div>
       </section>

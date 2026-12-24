@@ -2,10 +2,10 @@ import { useState } from "react";
 
 const links = [
   { href: "#services", label: "Services" },
-  { href: "#ai", label: "AI" },
+  { href: "#ai", label: "AI solutions" },
   { href: "#industries", label: "Industries" },
-  { href: "#process", label: "How we work" },
-  { href: "#questions", label: "Questions" },
+  { href: "#process", label: "Our process" },
+  { href: "#questions", label: "FAQ" },
 ];
 
 export default function NavBar() {

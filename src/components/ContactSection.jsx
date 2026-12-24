@@ -12,7 +12,7 @@ const services = [
   "AI chatbot or agent",
   "AI automation",
   "AI integration or RAG",
-  "Not sure yet",
+  "Other / not sure yet",
 ];
 
 export default function ContactSection() {
@@ -41,12 +41,11 @@ export default function ContactSection() {
     <section id="contact" className="bg-navy text-white">
       <div className="wrap grid gap-12 py-20 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-28">
         <div>
-          <h2 className="section-title">Which task wastes the most time in your company?</h2>
+          <h2 className="section-title">Discuss your project with us</h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-[#c9d5e3]">
-            Tell us in your own words. No technical details needed. We will answer with an honest idea, even if it is that you
-            don&apos;t need new software.
+            Tell us about your requirements and we will reply by email with a recommended approach. No technical details are needed.
           </p>
-          <p className="mt-8 font-semibold">Prefer email?</p>
+          <p className="mt-8 font-semibold">Email</p>
           <a
             href={`mailto:${EMAIL}`}
             className="inline-block break-all py-2 text-lg text-gold underline underline-offset-4 hover:text-white"
@@ -55,7 +54,7 @@ export default function ContactSection() {
           </a>
           <p className="mt-4">
             <a href={LINKEDIN} className="inline-block py-2 underline underline-offset-4 hover:text-gold">
-              Follow us on LinkedIn
+              Kamora Technologies on LinkedIn
             </a>
           </p>
         </div>
@@ -64,47 +63,47 @@ export default function ContactSection() {
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block font-semibold" htmlFor="name">
-                Your name
+                Name
               </label>
               <input id="name" name="name" className="field" type="text" autoComplete="name" required />
             </div>
             <div>
               <label className="mb-1.5 block font-semibold" htmlFor="email">
-                Your email
+                Email address
               </label>
               <input id="email" name="email" className="field" type="email" autoComplete="email" required />
             </div>
           </div>
           <label className="mb-1.5 mt-5 block font-semibold" htmlFor="service">
-            What do you need?
+            Service required
           </label>
-          <select id="service" name="service" className="field" defaultValue="Not sure yet">
+          <select id="service" name="service" className="field" defaultValue="Other / not sure yet">
             {services.map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
           <label className="mb-1.5 mt-5 block font-semibold" htmlFor="message">
-            What should be easier?
+            Project details
           </label>
           <textarea
             id="message"
             name="message"
             className="field resize-y"
             rows={5}
-            placeholder="For example: we answer the same questions on WhatsApp all day"
+            placeholder="Please describe your requirements or the process you would like to improve"
             required
           />
           <button type="submit" disabled={status === "sending"} className="btn btn-navy mt-6 w-full disabled:opacity-60 sm:w-auto">
-            {status === "sending" ? "Sending..." : "Send message"}
+            {status === "sending" ? "Sending..." : "Send enquiry"}
           </button>
-          <p className="mt-4 text-[15px] text-slate">We use your details only to answer you.</p>
+          <p className="mt-4 text-[15px] text-slate">Your details are used only to respond to your enquiry.</p>
           <div role="status" aria-live="polite">
             {status === "sent" && (
-              <p className="mt-4 bg-[#e3f3e8] px-4 py-3 font-medium text-[#14532d]">Thank you. Your message is with us and we will reply by email.</p>
+              <p className="mt-4 bg-[#e3f3e8] px-4 py-3 font-medium text-[#14532d]">Thank you for your enquiry. We have received your message and will reply by email.</p>
             )}
             {status === "failed" && (
               <p className="mt-4 bg-[#fdeaea] px-4 py-3 font-medium text-[#8a1c1c]">
-                Your message was not sent. Please try again, or write to{" "}
+                Your message could not be sent. Please try again or contact us at{" "}
                 <a className="break-all underline" href={`mailto:${EMAIL}`}>
                   {EMAIL}
                 </a>
