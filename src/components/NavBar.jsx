@@ -1,21 +1,60 @@
+import { useState } from "react";
+
+const links = [
+  { href: "#services", label: "Services" },
+  { href: "#ai", label: "AI" },
+  { href: "#industries", label: "Industries" },
+  { href: "#process", label: "How we work" },
+  { href: "#questions", label: "Questions" },
+];
+
 export default function NavBar() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
   return (
-    <nav className="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm border-b border-navy/10 z-50">
-      <div className="max-w-[1440px] mx-auto px-container-padding py-4 flex justify-between items-center">
-        <div className="flex items-center gap-3">
-          <img src="/kamora_logo.png" alt="Kamora" className="w-10 h-10 object-contain" />
-          <span className="font-bold text-xl tracking-tight text-navy font-mono">Kamora Technologies</span>
-        </div>
-        <div className="hidden md:flex items-center gap-12">
-          <a className="text-label-caps font-bold hover:text-gold transition-colors text-[11px]" href="#solutions">SOLUTIONS</a>
-          <a className="text-label-caps font-bold hover:text-gold transition-colors text-[11px]" href="#services">SERVICES</a>
-          <a className="text-label-caps font-bold hover:text-gold transition-colors text-[11px]" href="#process">PROCESS</a>
-        </div>
-        <div className="flex items-center gap-4">
-          <button className="hidden lg:block text-label-caps font-bold px-6 py-2 border border-navy/20 hover:bg-navy hover:text-white transition-all text-[11px]">BOOK A CONSULTATION</button>
-          <button className="text-label-caps font-bold bg-navy text-white px-8 py-2.5 hover:bg-gold transition-all text-[11px]">GET STARTED</button>
-        </div>
+    <header
+      className="sticky top-0 z-50 bg-navy-deep text-white"
+      onKeyDown={(e) => e.key === "Escape" && close()}
+    >
+      <div className="wrap flex h-16 items-center justify-between gap-6">
+        <a href="#top" className="flex items-center gap-3" onClick={close}>
+          <span className="cut-sm bg-white p-1">
+            <img src="/kamora_logo.png" alt="" width="32" height="32" className="h-8 w-8 object-contain" />
+          </span>
+          <span className="text-lg font-semibold tracking-tight">Kamora Technologies</span>
+        </a>
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="py-2 text-[15px] font-medium text-[#c9d5e3] hover:text-white">
+              {l.label}
+            </a>
+          ))}
+          <a href="#contact" className="btn btn-gold !min-h-[42px] !px-5 !text-[15px]">
+            Contact us
+          </a>
+        </nav>
+        <button
+          type="button"
+          className="-mr-2 min-h-[44px] px-2 font-semibold lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
       </div>
-    </nav>
+      {open && (
+        <nav id="mobile-menu" aria-label="Main" className="border-t border-white/15 bg-navy-deep lg:hidden">
+          <div className="wrap flex flex-col py-2">
+            {[...links, { href: "#contact", label: "Contact us" }].map((l) => (
+              <a key={l.href} href={l.href} onClick={close} className="border-b border-white/15 py-3.5 font-medium last:border-0">
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
+    </header>
   );
 }

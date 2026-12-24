@@ -2,89 +2,142 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: "Inter", system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-::selection {
-  background: rgba(200, 154, 61, 0.3);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.4s cubic-bezier(0, 0, 0.2, 1),
-    transform 0.4s cubic-bezier(0, 0, 0.2, 1);
-}
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.prism-grid {
-  background-image: linear-gradient(
-      to right,
-      rgba(36, 4, 101, 0.05) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(36, 4, 101, 0.05) 1px,
-      transparent 1px
-    );
-  background-size: 40px 40px;
-}
-
-.glow-border {
-  position: relative;
-  z-index: 1;
-  transition: all 0.2s linear;
-  border: 1px solid rgba(116, 120, 120, 0.2);
-}
-
-.glow-border::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  background: linear-gradient(90deg, #c89a3d, #240465);
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.2s linear;
-}
-
-.glow-border:hover::before {
-  opacity: 1;
-}
-
-.glow-border:hover {
-  border-color: transparent;
-}
-
-.scanline {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: rgba(200, 154, 61, 0.2);
-  animation: scan 8s linear infinite;
-  z-index: 10;
-  pointer-events: none;
-}
-
-@keyframes scan {
-  0% {
-    top: -100%;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
   }
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  h1,
+  h2 {
+    font-stretch: 112%;
+  }
+  :focus-visible {
+    outline: 3px solid #d6aa58;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  /* The cut corners come from the logo. */
+  .cut {
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center px-6 text-base font-semibold transition-colors;
+    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  }
+  /* An outside outline would be clipped by the cut corners. */
+  .btn:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -7px;
+  }
+  .btn-gold {
+    @apply bg-gold text-navy-deep hover:bg-[#e6c07a];
+  }
+  .btn-navy {
+    @apply bg-navy text-white hover:bg-navy-soft;
+  }
+  .field {
+    @apply block w-full border border-[#8292a4] bg-white px-4 py-3 text-base text-navy placeholder:text-slate/70;
+  }
+  .section-title {
+    @apply text-4xl font-semibold leading-[1.06] tracking-[-0.025em] sm:text-5xl;
+  }
+}
+
+.cut-sm {
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+.hero-bg {
+  background: radial-gradient(60rem 40rem at 78% 45%, #1d436f 0%, transparent 65%), #081729;
+}
+
+/* Information moving between the services on the map. */
+.pulse {
+  animation: travel 14s linear infinite;
+}
+.pulse-back {
+  animation-direction: reverse;
+}
+.spoke {
+  stroke-dashoffset: 11;
+  animation: spoke 7.2s ease-in infinite;
+}
+.flow {
+  animation: flow 1.2s linear infinite;
+}
+@keyframes travel {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes spoke {
+  0% {
+    stroke-dashoffset: 11;
+  }
+  22%,
   100% {
-    top: 100%;
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+.map-node path {
+  fill: #0d2340;
+  stroke: #7f9cbf;
+  transition: fill 0.2s, stroke 0.2s;
+}
+.map-node text {
+  fill: #fff;
+  transition: fill 0.2s;
+}
+.map-node:hover path,
+.map-node:focus-visible path {
+  fill: #d6aa58;
+  stroke: #d6aa58;
+}
+.map-node:hover text,
+.map-node:focus-visible text {
+  fill: #081729;
+}
+
+/* Cards rise as they scroll into view. Browsers without support simply show them. */
+@supports (animation-timeline: view()) {
+  .rise {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0.35;
+      transform: translateY(36px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -1,16 +1,17 @@
-# React + Vite
+# Kamora Technologies website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React, Vite and Tailwind. Needs Node 20.19 or newer.
 
-Currently, two official plugins are available:
+    npm install
+    npm run dev      # work on it locally
+    npm run build    # make the files for the live site
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The contact form uses EmailJS. Set these in Vercel, or in a local `.env` file that is not committed:
 
-## React Compiler
+    VITE_EMAILJS_SERVICE_ID
+    VITE_EMAILJS_TEMPLATE_ID
+    VITE_EMAILJS_PUBLIC_KEY
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Email address and LinkedIn link: `src/site.js`
+- Services: `src/components/Services.jsx`, their drawings: `src/components/Vignettes.jsx`
+- Page sections: `src/components`
