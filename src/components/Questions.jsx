@@ -1,7 +1,7 @@
 const questions = [
   {
     q: "Who will do the work?",
-    a: "We are a two-person team in Kerala, India, and we work remotely, so your company can be in any country. You talk directly to the people who build your software.",
+    a: "We are a software team in Kerala, India, and we work remotely, so your company can be in any country. You talk directly to the people who build your software.",
   },
   {
     q: "You are a new company. Why should we trust you?",
