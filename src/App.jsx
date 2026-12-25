@@ -1,6 +1,5 @@
 import NavBar from "./components/NavBar";
-import Hero from "./components/Hero";
-import Services from "./components/Services";
+import Journey from "./journey/Journey";
 import Industries from "./components/Industries";
 import Process from "./components/Process";
 import Questions from "./components/Questions";
@@ -12,8 +11,7 @@ export default function App() {
     <>
       <NavBar />
       <main id="top">
-        <Hero />
-        <Services />
+        <Journey />
         <Industries />
         <Process />
         <Questions />

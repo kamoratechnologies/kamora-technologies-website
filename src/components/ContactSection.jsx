@@ -40,8 +40,8 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="bg-navy text-white">
-      <div className="wrap grid gap-12 py-20 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-28">
+    <section id="contact" className="scroll-mt-0 bg-navy text-white">
+      <div className="wrap grid gap-12 py-24 lg:grid-cols-[1fr_1.05fr] lg:gap-20 lg:py-36">
         <div>
           <h2 className="section-title">Discuss your project with us</h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-[#c9d5e3]">

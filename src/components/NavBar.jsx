@@ -14,10 +14,10 @@ export default function NavBar() {
 
   return (
     <header
-      className="sticky top-0 z-50 bg-navy-deep text-white"
+      className="top-bar fixed inset-x-0 top-0 z-50"
       onKeyDown={(e) => e.key === "Escape" && close()}
     >
-      <div className="wrap flex h-16 items-center justify-between gap-6">
+      <div className="mx-auto flex h-16 w-full max-w-7xl px-5 sm:px-8 xl:px-0 items-center justify-between gap-6">
         <a href="#top" className="flex items-center gap-3" onClick={close}>
           <span className="cut-sm bg-white p-1">
             <img src="/kamora_logo.png" alt="" width="32" height="32" className="h-8 w-8 object-contain" />
@@ -26,11 +26,11 @@ export default function NavBar() {
         </a>
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="py-2 text-[15px] font-medium text-[#c9d5e3] hover:text-white">
+            <a key={l.href} href={l.href} className="py-2 text-[15px] font-medium hover:underline hover:decoration-gold hover:decoration-2 hover:underline-offset-[7px]">
               {l.label}
             </a>
           ))}
-          <a href="#contact" className="btn btn-gold !min-h-[42px] !px-5 !text-[15px]">
+          <a href="#contact" className="btn btn-navy !min-h-[42px] !px-5 !text-[15px]">
             Contact us
           </a>
         </nav>
@@ -45,10 +45,10 @@ export default function NavBar() {
         </button>
       </div>
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="border-t border-white/15 bg-navy-deep lg:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="border-t border-current/15 bg-inherit lg:hidden">
           <div className="wrap flex flex-col py-2">
             {[...links, { href: "#contact", label: "Contact us" }].map((l) => (
-              <a key={l.href} href={l.href} onClick={close} className="border-b border-white/15 py-3.5 font-medium last:border-0">
+              <a key={l.href} href={l.href} onClick={close} className="border-b border-current/15 py-3.5 font-medium last:border-0">
                 {l.label}
               </a>
             ))}

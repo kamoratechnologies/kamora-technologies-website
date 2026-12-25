@@ -8,14 +8,14 @@ const steps = [
 export default function Process() {
   return (
     <section id="process" className="bg-mist">
-      <div className="wrap py-20 lg:py-28">
+      <div className="wrap py-24 lg:py-36">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
           <h2 className="section-title">A clear process from consultation to support</h2>
           <p className="max-w-xl text-lg leading-relaxed text-slate">
             We work on projects of every size, starting from approximately US$500. Larger systems are planned and priced in stages, with your approval at each stage.
           </p>
         </div>
-        <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-14 grid gap-x-10 lg:mt-20 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.title} className="relative border-t-2 border-navy pt-7">
               <span
@@ -24,7 +24,7 @@ export default function Process() {
               >
                 <span className="-rotate-45">{i + 1}</span>
               </span>
-              <h3 className="text-xl font-semibold leading-snug">{s.title}</h3>
+              <h3 className="text-2xl font-semibold leading-snug tracking-[-0.02em]">{s.title}</h3>
               <p className="mt-3 leading-relaxed text-slate">{s.text}</p>
             </li>
           ))}

@@ -27,7 +27,7 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 xl:px-0;
   }
   /* The cut corners come from the logo. */
   .cut {
@@ -52,82 +52,205 @@
     @apply block w-full border border-[#8292a4] bg-white px-4 py-3 text-base text-navy placeholder:text-slate/70;
   }
   .section-title {
-    @apply text-4xl font-semibold leading-[1.06] tracking-[-0.025em] sm:text-5xl;
+    font-size: clamp(2.3rem, 1rem + 3.3vw, 4.1rem);
+    font-weight: 600;
+    font-stretch: 116%;
+    line-height: 1.03;
+    letter-spacing: -0.035em;
   }
 }
 
 .cut-sm {
   clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
 }
-.hero-bg {
-  background: radial-gradient(60rem 40rem at 78% 45%, #1d436f 0%, transparent 65%), #081729;
+/* The first page and the services: words on the left, the blocks on the right. */
+.journey {
+  position: relative;
+  --words: #0d2340;
+  --quiet: #3b4c61;
+  color: var(--words);
+}
+[data-tone="dark"] .journey {
+  --words: #fff;
+  --quiet: #c9d5e3;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: radial-gradient(52rem 44rem at 74% 46%, #fff 0%, rgb(255 255 255 / 0) 70%), #dfe7ef;
+}
+/* The light goes down when the AI services begin. */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(56rem 46rem at 74% 46%, #1f4a7c 0%, rgb(8 23 41 / 0) 70%), #081729;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+[data-tone="dark"] .stage::before {
+  opacity: 1;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.stage canvas.is-live {
+  opacity: 1;
+}
+.stage-logo {
+  position: absolute;
+  width: min(38vw, 64vh);
+  left: 72.5%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.steps {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100lvh;
+}
+.step {
+  display: flex;
+  align-items: center;
+  min-height: 96vh;
+  padding-inline: max(2rem, (100vw - 80rem) / 2);
+}
+.step-first {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: 5rem;
+  padding-bottom: 2rem;
+}
+.step-text [id] {
+  scroll-margin-top: 26vh;
+}
+.step-text {
+  width: min(35rem, 44vw);
+  transition: color 0.45s;
+}
+.hero-title,
+.step-title {
+  font-size: clamp(2.5rem, 1rem + 3.7vw, 4.6rem);
+  font-weight: 600;
+  font-stretch: 116%;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.step-title {
+  font-size: clamp(2.3rem, 1rem + 3.3vw, 4.1rem);
+}
+.step-small {
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.step-second {
+  margin-top: 2.4rem;
+}
+.step-copy {
+  margin-top: 1.4rem;
+  max-width: 31rem;
+  font-size: 1.22rem;
+  line-height: 1.6;
+  color: var(--quiet);
+}
+.step-second .step-copy {
+  margin-top: 0.6rem;
+  font-size: 1.1rem;
+}
+@media (max-width: 1023px) {
+  .stage {
+    background: radial-gradient(26rem 24rem at 50% 28%, #fff 0%, rgb(255 255 255 / 0) 72%), #dfe7ef;
+  }
+  .stage::before {
+    background: radial-gradient(28rem 26rem at 50% 28%, #1f4a7c 0%, rgb(8 23 41 / 0) 72%), #081729;
+  }
+  .stage-logo {
+    left: 50%;
+    top: 29%;
+    width: min(70vw, 38vh);
+  }
+  .step {
+    align-items: flex-end;
+    padding: 0 1.25rem 11vh;
+    min-height: 100vh;
+  }
+  .step-text [id] {
+    scroll-margin-top: 54vh;
+  }
+  .step-first {
+    padding: 52svh 1.25rem 1.5rem;
+  }
+  .step-text {
+    width: 100%;
+    max-width: 36rem;
+  }
+  .hero-title {
+    font-size: clamp(1.95rem, 8.4vw, 3rem);
+  }
+  .step-copy {
+    margin-top: 0.9rem;
+    font-size: 1.08rem;
+    line-height: 1.5;
+  }
+  .step-second {
+    margin-top: 1.4rem;
+  }
+  .step-small {
+    font-size: 1.35rem;
+  }
 }
 
-/* Information moving between the services on the map. */
-.pulse {
-  animation: travel 14s linear infinite;
+/* A gold line runs along a row when the pointer is on it. */
+.row {
+  position: relative;
+  transition: padding 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.pulse-back {
-  animation-direction: reverse;
+.row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 100%;
+  height: 3px;
+  background: #d6aa58;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.spoke {
-  stroke-dashoffset: 11;
-  animation: spoke 7.2s ease-in infinite;
+.row:hover::before {
+  transform: scaleX(1);
 }
-.flow {
-  animation: flow 1.2s linear infinite;
-}
-@keyframes travel {
-  to {
-    stroke-dashoffset: -100;
+@media (min-width: 1024px) {
+  .row:hover {
+    padding-left: 1.5rem;
   }
-}
-@keyframes spoke {
-  0% {
-    stroke-dashoffset: 11;
-  }
-  22%,
-  100% {
-    stroke-dashoffset: -100;
-  }
-}
-@keyframes flow {
-  to {
-    stroke-dashoffset: -10;
-  }
-}
-.map-node path {
-  fill: #0d2340;
-  stroke: #7f9cbf;
-  transition: fill 0.2s, stroke 0.2s;
-}
-.map-node text {
-  fill: #fff;
-  transition: fill 0.2s;
-}
-.map-node:hover path,
-.map-node:focus-visible path {
-  fill: #d6aa58;
-  stroke: #d6aa58;
-}
-.map-node:hover text,
-.map-node:focus-visible text {
-  fill: #081729;
 }
 
-/* Cards rise as they scroll into view. Browsers without support simply show them. */
-@supports (animation-timeline: view()) {
-  .rise {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 45%;
-  }
-  @keyframes rise {
-    from {
-      opacity: 0.35;
-      transform: translateY(36px);
-    }
-  }
+/* The bar at the top follows the light of the page. */
+.top-bar {
+  background: #dfe7ef;
+  color: #0d2340;
+  transition: background-color 0.45s, color 0.45s;
+}
+[data-tone="dark"] .top-bar {
+  background: #081729;
+  color: #fff;
+}
+[data-tone="dark"] .top-bar .btn-navy {
+  background: #d6aa58;
+  color: #081729;
+}
+[data-tone="page"] .top-bar {
+  background: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {
