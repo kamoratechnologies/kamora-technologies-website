@@ -28,6 +28,7 @@ const columns = [
       ["Our process", "#process"],
       ["FAQ", "#questions"],
       ["Contact us", "#contact"],
+      ["Request a call", "#call"],
       ["LinkedIn", LINKEDIN],
     ],
   },

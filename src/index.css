@@ -27,7 +27,7 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 xl:px-0;
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8;
   }
   /* The cut corners come from the logo. */
   .cut {

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { EMAIL, LINKEDIN } from "../site";
+import CallRequest from "./CallRequest";
 
 const services = [
   "Website or web platform",
@@ -115,6 +116,7 @@ export default function ContactSection() {
           </div>
         </form>
       </div>
+      <CallRequest />
     </section>
   );
 }

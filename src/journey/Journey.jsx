@@ -106,6 +106,7 @@ export default function Journey() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
               <a href="#contact" className="btn btn-navy">Request a consultation</a>
+              <a href="#call" className="py-3 font-semibold underline decoration-gold decoration-2 underline-offset-[7px]">Request a call</a>
               <a href="#services" className="py-3 font-semibold underline decoration-gold decoration-2 underline-offset-[7px]">View our services</a>
             </div>
           </div>

@@ -17,7 +17,7 @@ export default function NavBar() {
       className="top-bar fixed inset-x-0 top-0 z-50"
       onKeyDown={(e) => e.key === "Escape" && close()}
     >
-      <div className="mx-auto flex h-16 w-full max-w-7xl px-5 sm:px-8 xl:px-0 items-center justify-between gap-6">
+      <div className="mx-auto flex h-16 w-full max-w-[84rem] px-5 sm:px-8 items-center justify-between gap-6">
         <a href="#top" className="flex items-center gap-3" onClick={close}>
           <span className="cut-sm bg-white p-1">
             <img src="/kamora_logo.png" alt="" width="32" height="32" className="h-8 w-8 object-contain" />
@@ -47,7 +47,7 @@ export default function NavBar() {
       {open && (
         <nav id="mobile-menu" aria-label="Main" className="border-t border-current/15 bg-inherit lg:hidden">
           <div className="wrap flex flex-col py-2">
-            {[...links, { href: "#contact", label: "Contact us" }].map((l) => (
+            {[...links, { href: "#call", label: "Request a call" }, { href: "#contact", label: "Contact us" }].map((l) => (
               <a key={l.href} href={l.href} onClick={close} className="border-b border-current/15 py-3.5 font-medium last:border-0">
                 {l.label}
               </a>
