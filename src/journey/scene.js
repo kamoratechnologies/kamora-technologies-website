@@ -119,7 +119,8 @@ export async function start(canvas, { names, progress, dark, still }) {
 
   function frame(now) {
     if (!running) return;
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016), spent = now - last;
+    // The first time stamp after a pause can be earlier than the clock.
+    const spent = Math.max(0, now - last), dt = Math.min(0.05, spent / 1000 || 0.016);
     last = now;
     // A slow device gets fewer pixels, not fewer pictures.
     if (spent > 34 && spent < 400 && ratio > 0.8) { if (++slow > 24) { ratio = Math.max(0.8, ratio - 0.3); slow = 0; resize(); } } else if (slow > 0) slow -= 0.5;
